@@ -90,6 +90,9 @@ def test_post_feedback(
     monkeypatch.setenv("GITHUB_REPOSITORY", TEST_REPO)
     monkeypatch.setenv("GITHUB_SHA", TEST_SHA)
     monkeypatch.setenv("GITHUB_EVENT_NAME", event_name)
+    summary_path = tmp_path / "step_summary.md"
+    summary_path.touch()
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary_path))
     client = LinterClient()
 
     if thread_comments == "true":
@@ -144,10 +147,6 @@ def test_post_feedback(
     else:
         # don't let a token from the developer's or CI's environment leak in
         monkeypatch.delenv("GITHUB_TOKEN", raising=False)
-    summary_path = tmp_path / "step_summary.md"
-    summary_path.touch()
-    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary_path))
-
     cache_path = Path(__file__).parent
     base_path = f"/repos/{TEST_REPO}/"
     mock = mock_server

@@ -69,13 +69,11 @@ def test_end_group(
     client = LinterClient()
     client.end_log_group("group name")
     messages = caplog.messages
-    for message in messages:
-        if github_actions and message == "::endgroup::":
-            break
-        if not github_actions and message.endswith("group name"):
-            break
-    else:  # pragma: no cover
-        raise AssertionError(f"Expected log group end not found in {caplog.messages}")
+    if github_actions:
+        assert "::endgroup::" in messages
+    else:
+        # git-bot-feedback >= 0.6.4 logs local groups at debug level only
+        assert not any(m.endswith("group name") for m in messages)
 
 
 # see https://github.com/pytest-dev/pytest/issues/5997
@@ -95,13 +93,11 @@ def test_start_group(
     client = LinterClient()
     client.start_log_group("TEST")
     messages = caplog.messages
-    for message in messages:
-        if github_actions and message == "::group::TEST":
-            break
-        if not github_actions and message.endswith("TEST"):
-            break
-    else:  # pragma: no cover
-        raise AssertionError(f"Expected log group start not found in {messages}")
+    if github_actions:
+        assert "::group::TEST" in messages
+    else:
+        # git-bot-feedback >= 0.6.4 logs local groups at debug level only
+        assert not any(m.endswith("TEST") for m in messages)
 
 
 @pytest.mark.no_clang

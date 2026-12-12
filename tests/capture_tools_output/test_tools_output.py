@@ -88,6 +88,9 @@ def prep_api_client(
     monkeypatch.setenv("GITHUB_REPOSITORY", repo)
     monkeypatch.setenv("GITHUB_SHA", commit)
     monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    # Don't read the event payload of the CI run that runs these tests:
+    # its `before` commit would make git-bot-feedback compare commits.
+    monkeypatch.delenv("GITHUB_EVENT_PATH", raising=False)
     monkeypatch.setenv("GITHUB_TOKEN", "123456")
 
     test_diff = Path(__file__).parent / repo / commit / "patch.diff"
