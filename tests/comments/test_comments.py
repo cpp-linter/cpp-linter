@@ -274,8 +274,10 @@ def test_post_feedback_different_remote(
                 }
             },
             "base": {
-                "id": 100,
-                "full_name": TEST_REPO,
+                "repo": {
+                    "id": 100,
+                    "full_name": TEST_REPO,
+                }
             },
         },
     }
