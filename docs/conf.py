@@ -57,7 +57,7 @@ html_static_path = ["_static"]
 html_logo = "_static/logo.png"
 html_favicon = "_static/favicon.ico"
 html_css_files = ["https://cpp-linter.github.io/stylesheets/shared.css"]
-html_title = "cpp-linter"
+html_title = "cpp-linter v1"
 # The docs are published under the organization site. sphinx-sitemap builds
 # sitemap.xml from html_baseurl, and the robots.txt at
 # https://cpp-linter.github.io/robots.txt points search engines to it.
