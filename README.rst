@@ -25,11 +25,10 @@ The Python command behind cpp-linter-action: it runs clang-format and clang-tidy
 
 .. note::
     This is cpp-linter v1, which gets bug fixes only. New features go to v2, a rewrite in Rust
-    that lives in the `cpp-linter-rs repository <https://github.com/cpp-linter/cpp-linter-rs>`_ and
-    is in release candidate stage.
+    that lives in the `cpp-linter-rs repository <https://github.com/cpp-linter/cpp-linter-rs>`_.
 
-    v2 keeps the ``cpp-linter`` name on PyPI, so ``pip install --upgrade cpp-linter`` will install
-    v2 once 2.0 is released. To stay on v1, pin ``cpp-linter<2``. The
+    v2 keeps the ``cpp-linter`` name on PyPI, so ``pip install --upgrade cpp-linter`` installs
+    v2. To stay on v1, pin ``cpp-linter<2``. The
     `migration guide <https://cpp-linter.github.io/cpp-linter-rs/migration/>`_ lists what changes.
 
 Quick start
