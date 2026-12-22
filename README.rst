@@ -16,7 +16,7 @@ cpp-linter
 
 |pypi| |ci| |coverage| |part-of|
 
-The Python command behind cpp-linter-action: it runs clang-format and clang-tidy on C and C++ files, locally or in other CI.
+The Python command behind cpp-linter-action v2: it runs clang-format and clang-tidy on C and C++ files, locally or in other CI.
 
 `Website <https://cpp-linter.github.io/>`_ ·
 `Documentation <https://cpp-linter.github.io/cpp-linter/>`_ ·
@@ -24,12 +24,10 @@ The Python command behind cpp-linter-action: it runs clang-format and clang-tidy
 `Discussions <https://github.com/orgs/cpp-linter/discussions>`_
 
 .. note::
-    This is cpp-linter v1, which gets bug fixes only. New features go to v2, a rewrite in Rust
-    that lives in the `cpp-linter-rs repository <https://github.com/cpp-linter/cpp-linter-rs>`_ and
-    is in release candidate stage.
-
-    v2 keeps the ``cpp-linter`` name on PyPI, so ``pip install --upgrade cpp-linter`` will install
-    v2 once 2.0 is released. To stay on v1, pin ``cpp-linter<2``. The
+    This is cpp-linter v1, which gets bug fixes only. cpp-linter 2.0, a rewrite in Rust, is released
+    from the `cpp-linter-rs repository <https://github.com/cpp-linter/cpp-linter-rs>`_ and keeps the
+    ``cpp-linter`` name on PyPI, so ``pip install --upgrade cpp-linter`` installs 2.0.
+    To stay on v1, pin ``cpp-linter<2``. The
     `migration guide <https://cpp-linter.github.io/cpp-linter-rs/migration/>`_ lists what changes.
 
 Quick start
@@ -45,7 +43,7 @@ With the clang tools installed (see `Limitations`_):
 Usage
 -----
 
-For usage in a GitHub Actions workflow, see `the cpp-linter/cpp-linter-action repository <https://github.com/cpp-linter/cpp-linter-action>`_
+For usage in a GitHub Actions workflow, see `cpp-linter-action <https://github.com/cpp-linter/cpp-linter-action>`_: its ``@v2`` runs this package, ``@v3`` runs cpp-linter 2.0.
 
 For the description of supported Command Line Interface options, see `the CLI documentation <https://cpp-linter.github.io/cpp-linter/cli_args.html>`_
 
